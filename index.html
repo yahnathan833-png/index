@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallary of us | Jue+Blute</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RETRO COLOR PALETTE & VARIABLES --- */
+        :root {
+            --bg-cream: #F4EBE1;
+            --cream-dark: #EADCC9;
+            --retro-black: #1A1A1A;
+            --retro-orange: #E76F51;
+            --retro-olive: #6B705C;
+            --font-serif: 'DM Serif Display', serif;
+            --font-sans: 'Space Grotesk', sans-serif;
+            --border-thick: 3px solid var(--retro-black);
+            --border-thin: 1px solid var(--retro-black);
+            --shadow-retro: 4px 4px 0px var(--retro-black);
+            --shadow-retro-hover: 1px 1px 0px var(--retro-black);
+        }
+
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-cream);
+            color: var(--retro-black);
+            font-family: var(--font-sans);
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* --- REUSABLE UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--retro-black);
+            background-color: var(--retro-orange);
+            padding: 0.8rem 2rem;
+            border: var(--border-thick);
+            box-shadow: var(--shadow-retro);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translate(3px, 3px);
+            box-shadow: var(--shadow-retro-hover);
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            border-bottom: var(--border-thick);
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-cream);
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: var(--retro-black);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--retro-black);
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--retro-orange);
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            padding: 6rem 0;
+            border-bottom: var(--border-thick);
+            background-image: radial-gradient(var(--cream-dark) 2px, transparent 2px);
+            background-size: 24px 24px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(3.5rem, 8vw, 5.5rem);
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .tagline {
+            font-family: var(--font-sans);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--retro-orange);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 2rem;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        /* Hero Frame Showcase */
+        .hero-frame {
+            border: var(--border-thick);
+            background: white;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-retro);
+            transform: rotate(2deg);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-frame:hover {
+            transform: rotate(0deg);
+        }
+
+        .hero-image-placeholder {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background-color: var(--retro-olive);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-cream);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Simulating a retro polaroid vignette */
+        .hero-image-placeholder::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            box-shadow: inset 0 0 80px rgba(0,0,0,0.4);
+            pointer-events: none;
+        }
+
+        .hero-frame span {
+            display: block;
+            margin-top: 1rem;
+            font-family: var(--font-serif);
+            font-style: italic;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        /* --- MARQUEE TAPE SEPARATOR --- */
+        .marquee-container {
+            background-color: var(--retro-black);
+            color: var(--bg-cream);
+            padding: 1rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+            border-bottom: var(--border-thick);
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+
+        .marquee-content span {
+            margin-right: 4rem;
+        }
+
+        @keyframes marquee {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+
+        /* --- GALLERY GRID SECTION --- */
+        #gallery {
+            padding: 6rem 0;
+            border-bottom: var(--border-thick);
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .gallery-item {
+            background: white;
+            border: var(--border-thick);
+            padding: 1rem 1rem 2rem 1rem;
+            box-shadow: var(--shadow-retro);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .photo-box {
+            width: 100%;
+            aspect-ratio: 1/1;
+            background-color: var(--cream-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(0,0,0,0.4);
+            font-weight: 700;
+            border: var(--border-thin);
+        }
+
+        .gallery-item h3 {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .gallery-item p {
+            font-size: 0.85rem;
+            color: #555;
+            text-transform: uppercase;
+        }
+
+        /* --- ABOUT SECTION --- */
+        #about {
+            padding: 6rem 0;
+            background-color: var(--cream-dark);
+            border-bottom: var(--border-thick);
+        }
+
+        .about-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-meta {
+            margin-top: 2rem;
+            border-top: var(--border-thick);
+            padding-top: 1.5rem;
+            display: flex;
+            gap: 3rem;
+        }
+
+        .meta-box h4 {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            color: var(--retro-orange);
+        }
+
+        .meta-box p {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--retro-black);
+            color: var(--bg-cream);
+            padding: 4rem 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .footer-brand h3 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links h4 {
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+            color: var(--retro-orange);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--bg-cream);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: opacity 0.2s;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.7;
+        }
+
+        .copyright {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(244, 235, 225, 0.2);
+            text-align: center;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        /* --- RESPONSIVE BREAKPOINTS --- */
+        @media (max-width: 968px) {
+            .hero-grid, .about-wrapper, .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-frame {
+                max-width: 450px;
+                margin: 0 auto;
+            }
+
+            .nav-links {
+                display: none; /* Can be augmented with a minimal JS hamburger if needed */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Gallary of us</a>
+                <ul class="nav-links">
+                    <li><a href="#hero">Our Home ❤️</a></li>
+                    <li><a href="#gallery">Our Memories 📸</a></li>
+                    <li><a href="#about">Our Journey 💕</a></li>
+                    <li><a href="#contact">Love Notes 💌</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <div class="tagline">Jue+Blute</div>
+                    <h1>Capturing the moments that define our love.</h1>
+                    <p>A collection of memories that tell our story—our milestones, our laughter, the little moments in between, and every beautiful memory frozen in time. Each photo is a reminder that no matter where life takes us, these moments will always belong to us.
+                        <div>Do you know why hearts are falling? 💕</div>
+                    </p>
+                    <a href="love.html" class="btn">❤️ Click to discover the answer.</a>
+                </div>
+                <div class="hero-frame-container">
+                    <div class="hero-frame">
+                        <img src="photo_2026-06-23_11-20-04.jpg" alt="Hero Photo" style="width: 100%; aspect-ratio: 4/5; object-fit: cover;">
+                        <span>You, Me, and Our Story 💕</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span>● OUR FIRST HELLO</span>
+<span>● ENDLESS MEMORIES❤️</span>
+<span>● CAPTURING US🫶</span>
+<span>● FOREVER & ALWAYS❤️</span>
+<span>● OUR FIRST HELLO🫶</span>
+<span>● ENDLESS MEMORIES❤️</span>
+<span>● CAPTURING US🫶</span>
+<span>● FOREVER & ALWAYS❤️</span>
+        </div>
+    </div>
+
+    <section id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Love in Frames</h2>
+                <p>Every picture here holds a piece of my heart and a memory I'll cherish forever.</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="photo_2026-06-23_11-19-54.jpg" alt="Gallery 1" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border: var(--border-thin); margin-bottom: 1.5rem;">
+                    <h3>01.Your Beautiful Smile</h3>
+                    <p>A moment that still makes my heart skip a beat.</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="photo_2026-06-23_11-19-57.jpg" alt="Gallery 2" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border: var(--border-thin); margin-bottom: 1.5rem;">
+                    <h3>02. Forever Us</h3>
+                    <p>A memory captured in time, cherished in my heart forever.</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="photo_2026-06-23_11-20-01.jpg" alt="Gallery 3" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border: var(--border-thin); margin-bottom: 1.5rem;">
+                    <h3>03. My Favorite Person</h3>
+                    <p>Every photo of you feels like a little piece of happiness.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="about-wrapper">
+                <div class="about-content">
+                    <h2>A Gallery of Us ❤️</h2>
+                    <p>We believe love isn't measured by grand gestures alone—it's found in the little moments, shared laughter, quiet conversations, and memories we create together. "A Gallery of Us" is our safe space, a collection of moments that tell the story of two hearts growing, loving, and dreaming side by side.</p>
+                    <p>Every photo here holds a piece of our journey, preserving the smiles, adventures, and memories that make our story uniquely ours.</p>
+                    
+                    <div class="about-meta">
+                        <div class="meta-box">
+                            <h4>100%</h4>
+                            <p>Arguments Today, Love Forever ❤️</p>
+                        </div>
+                        <div class="meta-box">
+                            <h4>100%</h4>
+                            <p>Two Hearts, One Story 💕</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image-frame">
+                    <div class="hero-frame" style="transform: rotate(-1deg); background: var(--bg-cream);">
+                        <img src="photo_2026-06-23_11-20-08.jpg" alt="Backstage" style="width: 100%; aspect-ratio: 16/10; object-fit: cover; border: var(--border-thin);">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="container" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+            <div class="footer-brand" style="margin-bottom: 1.5rem;">
+                <h3 style="font-family: var(--font-serif); font-size: 3rem; margin-bottom: 0.5rem;">My Love,</h3>
+                <p style="opacity: 0.7; font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.9rem; margin-bottom: 1rem;">I love you so much, more than words can ever explain. I hope that while I love you with all my heart, you'll also remember to love yourself just as much. Be kind to yourself, believe in yourself, and never forget how amazing you are.
+
+We still have so many beautiful memories waiting for us—more laughter, more adventures, more late-night talks, and more moments that will become our favorite stories. No matter where life takes us, I can't wait to keep creating those memories with you.
+<div>With all my love,</div>
+<div>Yours Koe</div> </p>
+                <div style="font-size: 1.8rem; filter: drop-shadow(2px 2px 0px var(--retro-black));">💖</div>
+            </div>
+            
+            <div class="copyright" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(244, 235, 225, 0.1); width: 100%; max-width: 400px; font-size: 0.8rem; opacity: 0.5;">
+                &copy; 2026 Gallary of us. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple duplicate marquee elements to guarantee smooth endless looping seamlessly
+        const marquee = document.querySelector('.marquee-content');
+        if(marquee) {
+            const clone = marquee.cloneNode(true);
+            marquee.parentElement.appendChild(clone);
+        }
+    </script>
+</body>
+</html>
